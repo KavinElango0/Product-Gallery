@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contanier">
+        <div class="product">
+            <div class="gallery">
+                <img src="images/image1.png" id="productImg">
+                <div class="controls">
+                    <span class="btn active"></span>
+                    <span class="btn"></span>
+                    <span class="btn"></span>
+                </div>
+
+            </div>
+            <div class="details">
+                <h1>Casual T Shirt</h1>
+                <h2>$10.00</h2>
+                <h3>30% OFF</h3>
+                <p>Wrangler is an American manufacturer of jeans and other clothing items,
+                    particularly workwear and casual wear. It is a brand of Kontoor Brands, a spin-off of VF Corporation.
+                </p>
+                <form>
+                    <div class="size-select">
+                        <p>Size</p>
+                        <label for="small">
+                            <input type="radio" id="small" name="size">
+                            <span>S</span>
+                        </label>
+                        <label for="madium">
+                            <input type="radio" id="madium" name="size">
+                            <span>M</span>
+                        </label>
+                        <label for="large">
+                            <input type="radio" id="large" name="size">
+                            <span>L</span>
+                        </label>
+                        <label for="x-large">
+                            <input type="radio" id="x-large" name="size">
+                            <span>XL</span>
+                        </label>
+                        <label for="xx-large">
+                            <input type="radio" id="xx-large" name="size">
+                            <span>XXL</span>
+                        </label>
+                    </div>
+                    <div class="color-select">
+                        <p>Color</p>
+                        <label for="red">
+                            <input type="radio" id="red" name="color">
+                            <span class="red"></span>
+                        </label>
+                        <label for="blue">
+                            <input type="radio" id="blue" name="color">
+                            <span class="blue"></span>
+                        </label>
+                        <label for="green">
+                            <input type="radio" id="green" name="color">
+                            <span class="green"></span>
+                        </label>
+                        <label for="black">
+                            <input type="radio" id="black" name="color">
+                            <span class="black"></span>
+                        </label>
+                    </div>
+                    <div class="quantity-select">
+                        <p>Quantity</p>
+                        <input type="number" value="1">
+                    </div>
+                    <button type="submit">Buy Now</button>
+                </form>
+            </div>
+            
+        </div>
+        
+    </div>
+    <script>
+        let productImg = document.getElementById("productImg");
+        let btns = document.querySelectorAll(".btn");
+        btns.forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                productImg.src = `images/image${index + 1}.png`;
+                document.querySelector(".btn.active").classList.remove("active");
+                btn.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
